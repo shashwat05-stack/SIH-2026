@@ -1,30 +1,37 @@
 # SIH 2026 — Team Branching & Contribution Guidelines
 
-Welcome to the SIH 2026 project repository! To keep our codebase clean, stable, and collaborative, we follow a Git Feature-Branch workflow.
+Welcome to the SIH 2026 project repository! To keep our codebase clean and collaborative, we follow a feature-branch workflow rooted in `main`.
 
 ---
 
 ## 🌿 Branch Structure
 
-- **`main`**: Production & presentation-ready stable branch. Direct pushes to `main` are restricted. All changes to `main` must come from `develop` via Pull Requests.
-- **`develop`**: Integration branch for ongoing team development. Active feature branches are merged here.
-- **Feature / Fix Branches**: Branch off from `develop` for all new work.
+```text
+main (Production / Stable root)
+  │
+  ├── feature/frontend
+  ├── feature/backend
+  ├── feature/ai-service
+  └── feature/database
+```
 
-### Branch Naming Conventions
-- `feature/<module>-<description>` (e.g., `feature/frontend-login`, `feature/ai-model-serving`)
-- `bugfix/<module>-<description>` (e.g., `bugfix/backend-auth-token`)
-- `docs/<description>` (e.g., `docs/api-spec`)
+- **`main`**: Production & presentation-ready stable branch. Direct pushes to `main` are restricted. All changes to `main` are merged via Pull Requests.
+- **Feature Branches**: Dedicated branches for each core module:
+  - `feature/frontend`
+  - `feature/backend`
+  - `feature/ai-service`
+  - `feature/database`
 
 ---
 
 ## 🚀 Daily Workflow for Team Members
 
 ### 1. Start New Work
-Always pull the latest changes from `develop` before creating your branch:
+Always pull the latest changes from `main` before starting:
 ```bash
-git checkout develop
-git pull origin develop
-git checkout -b feature/your-feature-name
+git checkout main
+git pull origin main
+git checkout feature/your-module
 ```
 
 ### 2. Make & Commit Changes
@@ -37,9 +44,9 @@ git commit -m "feat(module): add clear description of change"
 ### 3. Push and Open a Pull Request
 Push your feature branch to GitHub:
 ```bash
-git push -u origin feature/your-feature-name
+git push origin feature/your-module
 ```
-Then navigate to [GitHub Repository](https://github.com/shashwat05-stack/SIH-2026) and open a **Pull Request (PR)** targeting `develop`.
+Then navigate to [GitHub Repository](https://github.com/shashwat05-stack/SIH-2026) and open a **Pull Request (PR)** targeting `main`.
 
 ---
 
@@ -47,18 +54,8 @@ Then navigate to [GitHub Repository](https://github.com/shashwat05-stack/SIH-202
 
 The repository owner should configure the following on GitHub under **Settings > Branches > Add branch ruleset**:
 
-1. **Target Branches**: `main` and `develop`
+1. **Target Branch**: `main`
 2. **Rules**:
    - ✅ **Require a pull request before merging**
    - ✅ **Require at least 1 approval** from team members
    - ✅ **Restrict direct pushes** to `main`
-   - ✅ **Require status checks to pass** before merging (if CI/CD is enabled)
-
----
-
-## 📂 Project Structure Overview
-
-- `ai-service/`: Machine Learning / AI backend scripts and models.
-- `backend/`: Core backend application & APIs.
-- `frontend/`: User interface / Web application.
-- `database/`: Schema migrations, seed data, and database configuration.
